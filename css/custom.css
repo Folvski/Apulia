@@ -27,3 +27,4 @@ section[id] { scroll-margin-top: 90px; }
   background: hsl(var(--primary)); color: hsl(var(--primary-foreground));
 }
 @media (min-width: 1024px) { .mobile-menu { display: none; } }
+body { overflow-x: clip; }

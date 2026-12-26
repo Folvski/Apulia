@@ -14,6 +14,6 @@ document.querySelectorAll('section:not(:first-of-type) > *').forEach((block) => 
 });
 
 // Карточки приподнимаются при наведении
-document.querySelectorAll('#courses .grid > *, #steps .grid > div:not(.absolute), #courses > button').forEach((card) => {
+document.querySelectorAll('#courses div.grid > *, #steps div.grid > div:not(.absolute), #courses > button').forEach((card) => {
   card.classList.add('lift');
 });

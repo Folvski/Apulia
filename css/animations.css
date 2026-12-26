@@ -4,7 +4,9 @@
 
 /* Подъём при наведении */
 .lift { transition: translate .25s ease, box-shadow .25s ease, background-color .25s, color .25s; }
-.lift:hover { translate: 0 -6px; box-shadow: 0 14px 30px rgb(0 0 0 / .14); }
+@media (hover: hover) {
+  .lift:hover { translate: 0 -6px; box-shadow: 0 14px 30px rgb(0 0 0 / .14); }
+}
 
 /* Появление первого экрана */
 h1 { animation: rise .8s ease both; }

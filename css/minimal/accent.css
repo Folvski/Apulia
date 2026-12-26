@@ -14,7 +14,16 @@ section h1::before {
   border-radius: 50%; background: var(--red);
 }
 /* Категории */
-#courses > button:hover { background: var(--red); border-color: var(--red); }
+#courses > button { padding-inline: 16px; }
+#courses > button.current { background: var(--red); border-color: var(--red); color: #fff; }
+#courses > button.current * { opacity: 1; }
+@media (hover: hover) {
+  #courses > button:hover { background: var(--red); border-color: var(--red); }
+}
+/* На телефоне красной остаётся только карточка в центре экрана */
+@media (hover: none) {
+  #courses > button:hover:not(.current) { background: transparent; color: inherit; }
+}
 
 /* Вечерний курс: чёрный блок с кольцом */
 .evening { position: relative; overflow: hidden; }
@@ -41,3 +50,10 @@ section h1::before {
 #signup form { position: relative; z-index: 1; padding: 24px; background: #fff; color: #111; }
 #signup form label, #signup form label * { color: #111 !important; }
 body { overflow-x: clip; }
+
+/* На телефоне кольца меньше и не закрывают текст */
+@media (max-width: 767px) {
+  .evening::after { width: 130px; height: 130px; border-width: 20px; right: -68px; top: -68px; }
+  #signup > div::after { display: none; }
+  .site-footer--minimal::after { width: 130px; height: 130px; border-width: 20px; right: -68px; top: -68px; }
+}

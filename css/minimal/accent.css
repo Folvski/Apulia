@@ -1,0 +1,43 @@
+/* Фирменный элемент: красный круг */
+:root { --red: #e3262b; }
+
+/* Круг за заголовком первого экрана */
+main > section:first-child, body section:first-of-type { position: relative; }
+section h1 { position: relative; z-index: 0; }
+section h1::before {
+  content: ""; position: absolute; z-index: -1; left: -30px; top: -20px;
+  width: 150px; height: 150px; border-radius: 50%; background: var(--red); opacity: .12;
+}
+/* Точки перед заголовками разделов */
+#courses h2::before, #steps h2::before, #about h2::before, #faq h2::before, #contacts h2::before {
+  content: ""; display: inline-block; width: .42em; height: .42em; margin-right: .3em;
+  border-radius: 50%; background: var(--red);
+}
+/* Категории */
+#courses > button:hover { background: var(--red); border-color: var(--red); }
+
+/* Вечерний курс: чёрный блок с кольцом */
+.evening { position: relative; overflow: hidden; }
+.evening::after {
+  content: ""; position: absolute; right: -80px; top: -80px; pointer-events: none;
+  width: 260px; height: 260px; border-radius: 50%; border: 40px solid var(--red);
+}
+.evening button { position: relative; z-index: 1; background: var(--red); color: #fff; }
+
+/* Последний шаг обучения */
+#steps .grid > div:last-child { background: var(--red); color: #fff; padding-inline: 20px; }
+#steps .grid > div:last-child * { color: #fff; border-color: #fff; }
+
+/* Цифры о школе */
+#about .border-l, #about .border-t { border-color: var(--red); }
+
+/* Форма: красный блок */
+#signup > div { position: relative; overflow: hidden; background: var(--red); border-color: var(--red); color: #fff; }
+#signup > div::after {
+  content: ""; position: absolute; left: -90px; bottom: -90px; pointer-events: none;
+  width: 220px; height: 220px; border-radius: 50%; border: 32px solid #0a0a0a; opacity: .9;
+}
+#signup > div p, #signup > div li, #signup > div label, #signup h2 span, #signup li svg { color: #fff !important; }
+#signup form { position: relative; z-index: 1; padding: 24px; background: #fff; color: #111; }
+#signup form label, #signup form label * { color: #111 !important; }
+body { overflow-x: clip; }

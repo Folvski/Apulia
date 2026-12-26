@@ -1,0 +1,18 @@
+/* Появление блоков при прокрутке */
+.scroll-fade { opacity: 0; translate: 0 32px; }
+.scroll-fade.scroll-shown { opacity: 1; translate: 0 0; transition: opacity .7s ease, translate .7s ease; }
+
+/* Подъём при наведении */
+.lift { transition: translate .25s ease, box-shadow .25s ease, background-color .25s, color .25s; }
+.lift:hover { translate: 0 -6px; box-shadow: 0 14px 30px rgb(0 0 0 / .14); }
+
+/* Появление первого экрана */
+h1 { animation: rise .8s ease both; }
+h1 ~ * { animation: rise .8s ease .2s both; }
+@keyframes rise { from { opacity: 0; translate: 0 24px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-fade { opacity: 1; translate: 0 0; }
+  .scroll-fade.scroll-shown, .lift { transition: none; }
+  h1, h1 ~ * { animation: none; }
+}

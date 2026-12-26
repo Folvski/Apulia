@@ -1,0 +1,12 @@
+/* Переключатель вариантов */
+.switcher {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 60;
+  display: flex; gap: 4px; max-width: calc(100% - 24px); overflow-x: auto; padding: 6px;
+  border-radius: 999px; background: rgb(17 17 17 / .92);
+  box-shadow: 0 20px 40px rgb(0 0 0 / .25);
+}
+.switcher a {
+  white-space: nowrap; padding: 8px 12px; border-radius: 999px;
+  color: #bbb; font: 500 13px Inter, sans-serif;
+}
+.switcher a.active { background: #fff; color: #111; }

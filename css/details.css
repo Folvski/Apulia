@@ -1,0 +1,22 @@
+/* Тонкие разделители между разделами */
+main section[id]:not(#top, #evening), body:not([data-style="road"]) section[id]:not(#top) {
+  background-image: linear-gradient(var(--line), var(--line));
+  background-repeat: no-repeat;
+  background-position: center 48px;
+  background-size: calc(100% - 40px) 1px;
+}
+[data-style="road"] { --line: rgb(0 0 0 / .12); }
+[data-style="circle"] { --line: rgb(0 0 0 / .12); }
+[data-style="lights"] { --line: rgb(255 255 255 / .14); }
+
+/* Подвал: крупные ссылки, в которые легко попасть пальцем */
+@media (max-width: 1023px) {
+  footer nav a, footer nav button, footer li a, footer li button, .site-footer__top a:not([aria-label]) {
+    display: flex; align-items: center; min-height: 48px; width: 100%;
+    margin: 0; font-size: 17px; text-align: left;
+    border-bottom: 1px solid rgb(255 255 255 / .12);
+  }
+  footer nav ul, footer ul { gap: 0; }
+  footer ul > li { margin: 0; }
+  .site-footer__bottom a { display: inline-block; padding: 12px 0; }
+}

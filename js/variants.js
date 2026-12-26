@@ -21,13 +21,22 @@ mobileMenu.hidden = true;
 
 for (const name in links) {
   const button = document.createElement('button');
+  button.className = links[name] === 'signup' ? 'menu-signup' : 'menu-link';
   button.textContent = name;
   mobileMenu.append(button);
 }
 header.append(mobileMenu);
 
+const burgerIcon = menuButton.innerHTML;
+const closeIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
+function toggleMenu(isOpen) {
+  mobileMenu.hidden = !isOpen;
+  menuButton.innerHTML = isOpen ? closeIcon : burgerIcon;
+}
+
 menuButton.addEventListener('click', () => {
-  mobileMenu.hidden = !mobileMenu.hidden;
+  toggleMenu(mobileMenu.hidden);
 });
 
 // Кнопки прокрутки; карточка курса сразу выбирает категорию в форме
@@ -39,7 +48,7 @@ document.querySelectorAll('button:not([type="submit"]):not([aria-label="Menu"])'
   const target = links[text] || 'signup';
 
   button.addEventListener('click', () => {
-    mobileMenu.hidden = true;
+    toggleMenu(false);
     if (option) select.value = option.value;
     document.getElementById(target).scrollIntoView();
   });

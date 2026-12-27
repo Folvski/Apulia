@@ -99,3 +99,11 @@ nav a:hover { color: var(--blue); }
   .cards, .included { grid-template-columns: 1fr; }
   .questions li, .steps li { gap: 12px; }
 }
+
+.section .note { margin: 24px 0; }
+.footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+  padding: 40px; background: var(--black); color: #fff;
+}
+.footer a { text-decoration: underline; }
+.footer a:hover { color: var(--blue); }
